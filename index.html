@@ -355,7 +355,7 @@ onAuthStateChanged(auth,async function(user){
   await user.reload();
   if(!user.emailVerified){
    note("Check your email ("+user.email+") for a verification link and tap it. Then come back and tap the button below.",[
-    ["I’ve verified my email",async function(){await user.reload();await user.getIdToken(true);route(auth.currentUser)}],
+     ["I've verified my email",async function(){await user.reload();if(!auth.currentUser.emailVerified){alert("Not verified yet. Tap the link in your email first.");return}await user.getIdToken(true);route(auth.currentUser)}],
     ["Send the email again",async function(){await sendEmailVerification(user);alert("Email sent.")}]
    ]);return;
   }
